@@ -55,7 +55,32 @@ if command -v gdate > /dev/null ; then
 else
   DATEBIN="date"
 fi
+# -------------------------------
+# Color codes for terminal output
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+NC='\033[0m' # No Color
+# -------------------------------
 
+sub_list() {
+    for issue in $(ls "$ISSUE_DIR"); do
+        id=$(basename "$issue" .txt)
+        title=$(grep -m1 '^Title:' "$issue" | cut -d':' -f2-)
+        status=$(grep -m1 '^Status:' "$issue" | cut -d':' -f2- | tr -d ' ')
+
+        # Set color based on status
+        if [[ "$status" == "open" ]]; then
+            COLOR=$GREEN
+        else
+            COLOR=$RED
+        fi
+
+        # Print colored output
+        echo -e "${COLOR}Issue #$id: $title${NC}"
+    done
+}
 # Exit after displaying the specified error
 error()
 {
