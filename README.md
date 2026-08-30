@@ -529,7 +529,7 @@ e6a95c9 - New issue entered from the command line
 
 ## Related work
 * [bug](https://github.com/driusan/bug), inspired by Bugs Everywhere, written in Go, supports git and hg
-* [Bugs Everywhere](http://www.bugseverywhere.org/), also written in Python, supports many version control backends and offers a web interface.
+* [Bugs Everywhere](https://github.com/aaiyer/bugseverywhere), also written in Python, supports many version control backends and offers a web interface.
 * [deft](https://github.com/npryce/deft) developed in 2011 is based on
   the same idea.
   It requires Python and offers a GUI.
